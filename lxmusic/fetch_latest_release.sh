@@ -1,10 +1,10 @@
 #!/bin/bash
 # Fetch the latest release zip from guoyue2010/lxmusic- and extract JS files.
 # Each source is saved as plain text in a .js file, using the value of the
-# original source's @name field as the filename. Spaces in the name are
-# replaced with '_'. e.g.
+# original source's @name field as the filename. Spaces and special characters
+# in the name are removed (only letters, digits, '_', '-' and '.' are kept). e.g.
 #
-#   e.g.  * @name 星澜聚合音源 (StellarWave)   ->  星澜聚合音源_(StellarWave).js
+#   e.g.  * @name 星澜聚合音源 (StellarWave)   ->  星澜聚合音源StellarWave.js
 #
 # Update policy (per user requirement "只更本地重名的js，其他的保留"):
 #   - Files whose @name matches an existing local file  -> overwrite (update)
@@ -217,14 +217,15 @@ with zipfile.ZipFile(zip_path) as z:
         # Collapse whitespace that may have been left by removed icons.
         base = re.sub(r'\s+', ' ', base).strip()
 
-        # Sanitize: replace spaces with _ (explicit requirement), plus other
-        # characters that are illegal in filenames across OSes.
-        base = base.replace(' ', '_')
-        for ch in '\\/:*?"<>|':
-            base = base.replace(ch, '_')
-        base = base.strip().strip('._')
+        # Sanitize the filename: remove spaces and special characters so the
+        # saved file name is clean and URL-friendly. Only letters (including
+        # CJK), digits and the separators '_', '-' and '.' are kept.
+        base = ''.join(ch for ch in base if ch.isalnum() or ch in '_-.').strip('._-')
         if not base:
-            base = os.path.splitext(orig_basename)[0]
+            base = ''.join(
+                ch for ch in os.path.splitext(orig_basename)[0]
+                if ch.isalnum() or ch in '_.-'
+            ).strip('._-') or 'source'
 
         target = f"{base}.js"
         # Dedupe: if name already used, append _2, _3, ...
