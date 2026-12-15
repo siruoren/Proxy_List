@@ -68,3 +68,27 @@
 
 # --- 技术支持站点 (Zendesk, 注册/激活排障) ---
 127.0.0.1 support.cocoatech.com
+
+# ##############################################################################
+# App: Microsoft Office for Mac (Word/Excel/PowerPoint/Outlook 全家桶)
+# 目标: 阻断 许可证联网验证 / Microsoft AutoUpdate 更新检查与下载 / 遥测上报
+# 排除: OneDrive 相关域名 (api.onedrive.com / oneclient.sfx.ms 等) 不在屏蔽范围,
+#       同步与文件上传功能不受影响
+# 注意: 屏蔽许可证验证服务后, Office 可能弹窗提示"无法验证订阅/许可证", 属预期行为
+
+# --- 许可证联网验证 (Office Licensing Service, 激活/订阅状态检查) ---
+127.0.0.1 officeclient.microsoft.com
+
+# --- 更新通道 (Microsoft AutoUpdate 检查与安装包下载 CDN) ---
+# 主 CDN (AutoUpdate 清单与安装包下载)
+127.0.0.1 officecdn.microsoft.com
+# Akamai 边缘分发 (Mac AutoUpdate 实际解析到的更新节点)
+127.0.0.1 officecdn.microsoft.com.edgesuite.net
+127.0.0.1 officecdn.microsoft.com.akamaized.net
+# 旧版 Office CDN (历史版本 AutoUpdate 仍会访问)
+127.0.0.1 msocdn.com
+
+# --- 遥测与状态上报 (会携带许可证/激活状态等诊断信息) ---
+127.0.0.1 self.events.data.microsoft.com
+127.0.0.1 mobile.events.data.microsoft.com
+
