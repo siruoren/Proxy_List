@@ -5,3 +5,9 @@
 127.0.0.1 mesu.apple.com
 127.0.0.1 xp.apple.com
 127.0.0.1 ocsp.apple.com
+127.0.0.1 ocsp2.apple.com
+127.0.0.1 crl.apple.com
+127.0.0.1 ocsp.digicert.com
+127.0.0.1 ocsp.digicert.cn
+127.0.0.1 crl3.digicert.com
+127.0.0.1 crl4.digicert.com
