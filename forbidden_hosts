@@ -71,24 +71,70 @@
 
 # ##############################################################################
 # App: Microsoft Office for Mac (Word/Excel/PowerPoint/Outlook 全家桶)
-# 目标: 阻断 许可证联网验证 / Microsoft AutoUpdate 更新检查与下载 / 遥测上报
+# 目标: 阻断 许可证联网验证 / 首启联网检查(加速启动) / AutoUpdate 更新 / 遥测上报
 # 排除: OneDrive 相关域名 (api.onedrive.com / oneclient.sfx.ms 等) 不在屏蔽范围,
-#       同步与文件上传功能不受影响
-# 注意: 屏蔽许可证验证服务后, Office 可能弹窗提示"无法验证订阅/许可证", 属预期行为
+#       同步与文件上传功能不受影响; 账户登录端点 (login.microsoftonline.com 等)
+#       为 Office 与 OneDrive 客户端共用, 屏蔽会弄挂 OneDrive 登录, 故不加入
+# 来源: 微软官方文档 "Network requests in Office for Mac" 逐节核对 (2026-12-15)
+# 注意: 屏蔽验证服务后 Office 可能弹窗"无法验证订阅/许可证", 属预期行为
+#       可选加固: defaults write com.microsoft.Word UseOnlineContent -integer 0
+#       (Word/Excel/Powerpoint 各执行一次, 直接禁用应用内联网内容与在线激活)
 
-# --- 许可证联网验证 (Office Licensing Service, 激活/订阅状态检查) ---
+# --- 许可证联网验证 (激活/订阅状态检查, 两条缺一不可) ---
+# Office Configuration Service (旧主入口)
 127.0.0.1 officeclient.microsoft.com
+# Office Licensing Service (订阅/零售许可证实际验证端点, 首版配置遗漏)
+127.0.0.1 ols.officeapps.live.com
 
-# --- 更新通道 (Microsoft AutoUpdate 检查与安装包下载 CDN) ---
+# --- 首次启动联网检查 (与应用启动串行/超时等待, 拖慢首启的主要来源) ---
+# Flighting 实验配置下发
+127.0.0.1 config.edge.skype.com
+# Flighting 网络配置测试节点 1
+127.0.0.1 ocos-office365-s2s.msedge.net
+# Flighting 网络配置测试节点 2
+127.0.0.1 client-office365-tas.msedge.net
+# 文档集成服务目录 + Home Realm Discovery
+127.0.0.1 odc.officeapps.live.com
+127.0.0.1 cdn.odc.officeapps.live.com
+# 在线模板服务与模板图片下载 (Word/PPT 新建文档时联网拉取)
+127.0.0.1 templateservice.office.com
+127.0.0.1 omextemplates.content.office.net
+# 加载项商店配置
+127.0.0.1 store.office.com
+# What's New 页面内容 (订阅版启动弹窗数据源)
+127.0.0.1 contentstorage.osi.office.net
+
+# --- 更新通道 (Microsoft AutoUpdate 清单/管理/CDN 下载) ---
 # 主 CDN (AutoUpdate 清单与安装包下载)
 127.0.0.1 officecdn.microsoft.com
-# Akamai 边缘分发 (Mac AutoUpdate 实际解析到的更新节点)
+# Akamai 边缘分发 (新旧两种命名格式都要覆盖)
 127.0.0.1 officecdn.microsoft.com.edgesuite.net
 127.0.0.1 officecdn.microsoft.com.akamaized.net
+127.0.0.1 officecdn-microsoft-com.akamaized.net
+# 现行 AutoUpdate 清单与安装包 CDN (官方文档当前版本, 首版配置遗漏)
+127.0.0.1 res.public.onecdn.static.microsoft
+# AutoUpdate 管理控制端点
+127.0.0.1 officeci-mauservice.azurewebsites.net
+# 安装器跳转服务 (fwlink 重定向到最新安装包)
+127.0.0.1 go.microsoft.com
 # 旧版 Office CDN (历史版本 AutoUpdate 仍会访问)
 127.0.0.1 msocdn.com
 
-# --- 遥测与状态上报 (会携带许可证/激活状态等诊断信息) ---
+# --- 遥测与错误上报 (心跳携带版本/许可证信息, 启动时立即发送) ---
+# 遥测规则下发 (告知客户端上传哪些数据)
+127.0.0.1 nexusrules.officeapps.live.com
+127.0.0.1 otelrules.svc.static.microsoft
+# 遥测上传 (Office 2019 for Mac 及更旧版本)
+127.0.0.1 nexus.officeapps.live.com
+# OneNote 遥测服务
+127.0.0.1 mobile.pipe.aria.microsoft.com
+# 加载项遥测上报
+127.0.0.1 browser.pipe.aria.microsoft.com
+# 崩溃报告 (Watson) 与协同洞察服务
+127.0.0.1 watson.microsoft.com
+127.0.0.1 officeci.azurewebsites.net
+# 诊断上报 (会携带许可证/激活状态)
 127.0.0.1 self.events.data.microsoft.com
 127.0.0.1 mobile.events.data.microsoft.com
+
 
