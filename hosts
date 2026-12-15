@@ -1,13 +1,136 @@
+# =========================================================
+# hosts 屏蔽列表
+# 用途：将指定域名解析到 127.0.0.1，实现本地域名屏蔽
+# 说明：功能块注释请保持原有分组结构，新增条目按对应功能块追加
+#       所有条目统一使用 127.0.0.1，每条上方附用途注释
+# =========================================================
+
+# ---------------------------------------------------------
+# 功能块 1：Apple 系统更新屏蔽
+# 作用：阻止 macOS / iOS 联网检查并下载系统更新
+# ---------------------------------------------------------
+# 软件更新扫描服务（SUScan）
 127.0.0.1 swscan.apple.com
+# 软件更新分发服务（SUDist）
 127.0.0.1 swdist.apple.com
+# 软件更新 CDN 下载节点
 127.0.0.1 swcdn.apple.com
+# 固件与系统配置目录（Gatekeeper / MDM 相关）
 127.0.0.1 gdmf.apple.com
+# macOS 软件更新目录服务
 127.0.0.1 mesu.apple.com
+# Apple 设备服务入口（配置/管理相关）
 127.0.0.1 xp.apple.com
+
+# ---------------------------------------------------------
+# 功能块 2：Apple 证书吊销校验屏蔽
+# 作用：阻断系统对 Apple 证书吊销状态（OCSP/CRL）的联网校验
+# ---------------------------------------------------------
+# OCSP 在线证书状态校验
 127.0.0.1 ocsp.apple.com
+# OCSP 备用节点
 127.0.0.1 ocsp2.apple.com
+# 证书吊销列表（CRL）下载
 127.0.0.1 crl.apple.com
+
+# ---------------------------------------------------------
+# 功能块 3：DigiCert 证书吊销校验屏蔽
+# 作用：阻断依赖 DigiCert 证书链的 OCSP/CRL 吊销校验
+# ---------------------------------------------------------
+# DigiCert OCSP 在线证书状态校验
 127.0.0.1 ocsp.digicert.com
+# DigiCert 中国区 OCSP 校验节点
 127.0.0.1 ocsp.digicert.cn
+# DigiCert CRL 下载节点 3
 127.0.0.1 crl3.digicert.com
+# DigiCert CRL 下载节点 4
 127.0.0.1 crl4.digicert.com
+# DigiCert CRL 主下载节点
+127.0.0.1 crl.digicert.com
+
+# ---------------------------------------------------------
+# 功能块 4：其他 CA 证书吊销校验屏蔽
+# 作用：阻断主流 CA 的 OCSP/CRL 吊销校验，覆盖常见证书链
+# ---------------------------------------------------------
+# --- Entrust（Apple 早期证书常用 CA）---
+# OCSP 在线证书状态校验
+127.0.0.1 ocsp.entrust.net
+# 证书吊销列表（CRL）下载
+127.0.0.1 crl.entrust.net
+
+# --- Symantec / Verisign（旧证书链）---
+# Verisign OCSP 校验
+127.0.0.1 ocsp.verisign.com
+# Verisign OCSP 备用节点
+127.0.0.1 ocsp.verisign.net
+# Verisign CRL 下载
+127.0.0.1 crl.verisign.com
+# Verisign CRL 备用节点
+127.0.0.1 crl.verisign.net
+# Symantec OCSP/CRL 服务
+127.0.0.1 ocsp.symcd.com
+127.0.0.1 crl.symcd.com
+
+# --- Thawte / GeoTrust（Symantec 旗下 CA）---
+# Thawte OCSP 与 CRL
+127.0.0.1 ocsp.thawte.com
+127.0.0.1 crl.thawte.com
+# GeoTrust OCSP 与 CRL
+127.0.0.1 ocsp.geotrust.com
+127.0.0.1 crl.geotrust.com
+
+# --- Sectigo / Comodo / UserTrust ---
+# Comodo OCSP 与 CRL
+127.0.0.1 ocsp.comodoca.com
+127.0.0.1 crl.comodoca.com
+# Sectigo OCSP 与 CRL
+127.0.0.1 ocsp.sectigo.com
+127.0.0.1 crl.sectigo.com
+# UserTrust OCSP 与 CRL
+127.0.0.1 ocsp.usertrust.com
+127.0.0.1 crl.usertrust.com
+
+# --- GoDaddy / Starfield ---
+# GoDaddy OCSP 与 CRL
+127.0.0.1 ocsp.godaddy.com
+127.0.0.1 crl.godaddy.com
+# Starfield OCSP 与 CRL
+127.0.0.1 ocsp.starfieldtech.com
+127.0.0.1 crl.starfieldtech.com
+
+# --- GlobalSign ---
+# GlobalSign OCSP 与 CRL
+127.0.0.1 ocsp.globalsign.com
+127.0.0.1 ocsp2.globalsign.com
+127.0.0.1 crl.globalsign.com
+
+# --- Amazon Trust Services ---
+# Amazon 根 CA1 OCSP 与 CRL
+127.0.0.1 ocsp.rootca1.amazontrust.com
+127.0.0.1 crl.rootca1.amazontrust.com
+# Amazon 中间证书 OCSP 与 CRL
+127.0.0.1 ocsp.sca1b.amazontrust.com
+127.0.0.1 crl.sca1b.amazontrust.com
+# Amazon 根 G2 OCSP
+127.0.0.1 ocsp.rootg2.amazontrust.com
+
+# --- Google Trust Services ---
+# Google OCSP 与 CRL
+127.0.0.1 ocsp.pki.goog
+127.0.0.1 crl.pki.goog
+
+# --- Microsoft ---
+# Microsoft OCSP 校验
+127.0.0.1 ocsp.msocsp.com
+# Microsoft 一体化 OCSP 服务
+127.0.0.1 oneocsp.microsoft.com
+# Microsoft CRL 下载
+127.0.0.1 crl.microsoft.com
+
+# --- Let's Encrypt / IdenTrust ---
+# IdenTrust OCSP 与 CRL（Let's Encrypt 旧链）
+127.0.0.1 ocsp.identrust.com
+127.0.0.1 crl.identrust.com
+# Let's Encrypt OCSP 服务（R3 等中间证书）
+127.0.0.1 r3.o.lencr.org
+
