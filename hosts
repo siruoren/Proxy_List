@@ -9,47 +9,9 @@
 # 功能块 1：Apple 系统更新屏蔽
 # 作用：阻止 macOS / iOS 联网检查并下载系统更新
 # ---------------------------------------------------------
-# 软件更新扫描服务（SUScan）
 127.0.0.1 swscan.apple.com
-# 软件更新分发服务（SUDist）
 127.0.0.1 swdist.apple.com
-# 软件更新 CDN 下载节点
 127.0.0.1 swcdn.apple.com
-# 固件与系统配置目录（Gatekeeper / MDM 相关）
 127.0.0.1 gdmf.apple.com
-# macOS 软件更新目录服务
 127.0.0.1 mesu.apple.com
-# Apple 设备服务入口（配置/管理相关）
 127.0.0.1 xp.apple.com
-
-# ---------------------------------------------------------
-# 功能块 2：Apple 证书吊销校验屏蔽
-# 作用：阻断系统对 Apple 证书吊销状态（OCSP/CRL）的联网校验
-# 注意：ocsp.apple.com / crl3.digicert.com / crl4.digicert.com 为 Apple 官方
-#       《企业网络使用指南》列明的系统证书校验必需主机，屏蔽会导致
-#       Apple Watch 自动解锁、Continuity 等功能失效，已注释停用
-# ---------------------------------------------------------
-# OCSP 在线证书状态校验（证书校验必需，屏蔽会弄挂 Apple Watch 解锁）
-# 127.0.0.1 ocsp.apple.com
-# OCSP 备用节点
-# 127.0.0.1 ocsp2.apple.com
-# 证书吊销列表（CRL）下载
-# 127.0.0.1 crl.apple.com
-
-# ---------------------------------------------------------
-# 功能块 3：DigiCert 证书吊销校验屏蔽
-# 作用：阻断依赖 DigiCert 证书链的 OCSP/CRL 吊销校验
-# 注意：crl3/crl4.digicert.com 为 Apple 官方要求的证书校验主机，
-#       已注释停用以保住 Apple Watch 解锁；其余 DigiCert 节点保留屏蔽
-# ---------------------------------------------------------
-# DigiCert OCSP 在线证书状态校验
-# 127.0.0.1 ocsp.digicert.com
-# DigiCert 中国区 OCSP 校验节点
-# 127.0.0.1 ocsp.digicert.cn
-# DigiCert CRL 下载节点 3（Apple 证书校验必需，已停用）
-# 127.0.0.1 crl3.digicert.com
-# DigiCert CRL 下载节点 4（Apple 证书校验必需，已停用）
-# 127.0.0.1 crl4.digicert.com
-# DigiCert CRL 主下载节点
-127.0.0.1 crl.digicert.com
-
