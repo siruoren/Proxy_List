@@ -34,6 +34,7 @@ jobs:
         #echo "# Auto Update  at ${{ steps.date.outputs.date }}" >> README.md
         echo '------------------------------------------------' >> README.md
         chmod -R 755 scripts/*;
+        bash +vvv scripts/datiya.sh|| echo "No changes to commit"
         cd lxmusic && chmod +x ./fetch_latest_release.sh && ./fetch_latest_release.sh
         
 
