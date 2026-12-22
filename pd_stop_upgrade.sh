@@ -306,7 +306,6 @@ cmd_hosts_uninstall() {
 # =============================================================================
 
 PD_DOMAIN="com.parallels.Parallels Desktop"
-PD_PLIST="$REAL_HOME/Library/Preferences/com.parallels.Parallels Desktop.plist"
 
 cmd_clean() {
     echo "[clean] 目标: $PD_DOMAIN (用户: $REAL_USER)"
@@ -322,26 +321,36 @@ cmd_clean() {
     echo "        进程已全部退出"
 
     # 2. 清空下载元数据 + 动态删除 UpdateAvailable 标记
-    #    (key 含 U+00B7 中点且版本号随 PD 版本变化, 不可硬编码)
-    echo "  [2/4] 清理更新缓存标记..."
-    as_user defaults write "$PD_DOMAIN" "ProductUpdate.MinorUpdate.DownloadUrl" ""
-    as_user defaults write "$PD_DOMAIN" "ProductUpdate.MinorUpdate.UpdatePromoUrl" ""
-    as_user defaults write "$PD_DOMAIN" "ProductUpdate.MinorUpdate.TransactionId" ""
-    local keys found=0
-    keys=$(grep -o 'ProductUpdate\.UpdateAvailable\.[^<]*' "$PD_PLIST" 2>/dev/null | sort -u || true)
-    for key in $keys; do
-        if as_user /usr/libexec/PlistBuddy -c "Delete :'${key}'" "$PD_PLIST" 2>/dev/null; then
+    #    macOS 14 上 cfprefsd 写出的偏好为二进制 plist, 直接 grep 原文件不可靠,
+    #    改用 defaults read 枚举 ProductUpdate.* 键 (key 含空格/版本号, 逐行处理)
+    echo "  [2/5] 清理更新缓存标记..."
+    local keys found=0 key
+    keys=$(as_user defaults read "$PD_DOMAIN" 2>/dev/null \
+        | grep -oE '"ProductUpdate\.[^"]+"' | tr -d '"' | sort -u) || true
+    while IFS= read -r key; do
+        [ -z "$key" ] && continue
+        if as_user defaults delete "$PD_DOMAIN" "$key" 2>/dev/null; then
             echo "        已删除: $key"; found=1
         fi
-    done
-    [ "$found" -eq 0 ] && echo "        未发现 UpdateAvailable 缓存标记 (可能已清理过)"
+    done <<< "$keys"
+    [ "$found" -eq 0 ] && echo "        未发现 ProductUpdate.* 缓存标记 (可能已清理过)"
 
-    # 3. 关闭自动检查更新 (0=从不)
-    echo "  [3/4] 关闭检查更新..."
+    # 3. 清理已下载的更新安装包缓存 (阻断"已就绪/安装更新"类弹窗)
+    echo "  [3/5] 清理更新安装包缓存..."
+    local cachedir
+    for cachedir in "$REAL_HOME/Library/Parallels/Updates" "$REAL_HOME/Library/Parallels/Upgrades"; do
+        if [ -d "$cachedir" ] && [ -n "$(ls -A "$cachedir" 2>/dev/null)" ]; then
+            rm -rf "${cachedir:?}/"*
+            echo "        已清空: $cachedir"
+        fi
+    done
+
+    # 4. 关闭自动检查更新 (0=从不)
+    echo "  [4/5] 关闭检查更新..."
     as_user defaults write "$PD_DOMAIN" "Application preferences.Check for updates" -int 0
 
-    # 4. 刷新 cfprefsd 防止缓存写回
-    echo "  [4/4] 刷新偏好缓存..."
+    # 5. 刷新 cfprefsd 防止缓存写回
+    echo "  [5/5] 刷新偏好缓存..."
     killall -u "$REAL_USER" cfprefsd 2>/dev/null || true
 
     echo "[clean] 完成"
