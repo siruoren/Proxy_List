@@ -319,8 +319,20 @@
 127.0.0.1 knowledge.broadcom.com
 
 # --- 更新通道 (appcast 清单 + 安装包 + 组件仓库) ---
-# 更新清单 appcast: https://softwareupdate.vmware.com/cds/vmw-desktop/fusion.xml
+# 实测主程序 libcds.dylib (Content Delivery Service) 内嵌清单地址:
+#   http://softwareupdate-prod.vmware.com/cds        <- "检查更新"实际访问入口
+#   https://softwareupdate.vmware.com/cds            <- 公开 appcast 备用
 127.0.0.1 softwareupdate.vmware.com
+127.0.0.1 softwareupdate-prod.vmware.com
+127.0.0.1 softwareupdate.eng.vmware.com
+127.0.0.1 softwareupdate.broadcom.com
+# CDS 内容分发相关 (libcds/libvmwarebase 内嵌)
+127.0.0.1 vvc.vmware.com
+127.0.0.1 vvc2.vmware.com
+127.0.0.1 vvc-bwe.vmware.com
+127.0.0.1 vvc2-bwe.vmware.com
+127.0.0.1 vcsa.vmware.com
+127.0.0.1 vcsa.telemetry.broadcom.com
 # 更新安装包实测来源 (vmware-vmx 等二进制内嵌):
 #   https://download3.vmware.com/software/fusion/file/...
 127.0.0.1 download3.vmware.com
