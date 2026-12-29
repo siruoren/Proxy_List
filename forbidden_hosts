@@ -302,4 +302,39 @@
 127.0.0.1 self.events.data.microsoft.com
 127.0.0.1 mobile.events.data.microsoft.com
 
+# ##############################################################################
+# App: VMware Fusion (vmware.com/Broadcom, 虚拟机)
+# 目标: 阻断 版本更新检查 / 安装包与组件下载 / 官网跳转 / 知识库与社区 / CEIP 上报
+# 来源: 应用二进制实际提取 (download3/rvm/packages 等, 2026-12-29) + 公开更新清单
+# 注意: Fusion 个人版无在线激活, 许可证密钥本地校验, 无需屏蔽许可服务器;
+#       softwareupdate.vmware.com 为 Fusion 更新清单 appcast (同类 Sparkle 通道)
+
+# --- 官网主站 / 帮助 / 社区 / 知识库 (实测跳转: www.vmware.com/go/...) ---
+127.0.0.1 vmware.com
+127.0.0.1 www.vmware.com
+127.0.0.1 kb.vmware.com
+127.0.0.1 docs.vmware.com
+127.0.0.1 blogs.vmware.com
+127.0.0.1 communities.vmware.com
+127.0.0.1 knowledge.broadcom.com
+
+# --- 更新通道 (appcast 清单 + 安装包 + 组件仓库) ---
+# 更新清单 appcast: https://softwareupdate.vmware.com/cds/vmw-desktop/fusion.xml
+127.0.0.1 softwareupdate.vmware.com
+# 更新安装包实测来源 (vmware-vmx 等二进制内嵌):
+#   https://download3.vmware.com/software/fusion/file/...
+127.0.0.1 download3.vmware.com
+127.0.0.1 download.vmware.com
+127.0.0.1 downloads.vmware.com
+# 组件包 / VMware Tools 包仓库 (vctl 与 vmx 二进制内嵌)
+127.0.0.1 packages.vmware.com
+127.0.0.1 packages-prod.broadcom.com
+# 版本/发布元数据 (vmware-vmx / vctl / remotemks 二进制内嵌)
+127.0.0.1 rvm.vmware.com
+
+# --- 账号 / 下载门户 (Customer Connect 与 Broadcom 支持门户) ---
+127.0.0.1 my.vmware.com
+127.0.0.1 customerconnect.vmware.com
+127.0.0.1 support.broadcom.com
+
 
